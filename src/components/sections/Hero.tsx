@@ -126,7 +126,7 @@ export function Hero() {
         </motion.div>
 
         <h1
-          className="font-display font-extrabold leading-[0.95] mb-10 text-gradient-fade"
+          className="font-display font-extrabold leading-[0.95] mb-10 text-foreground"
           style={{ fontSize: "clamp(2.8rem, 8.5vw, 7.5rem)" }}
         >
           <div className="flex flex-wrap justify-center gap-x-[0.25em] gap-y-2">
