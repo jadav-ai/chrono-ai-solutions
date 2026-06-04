@@ -28,6 +28,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="bg-background text-foreground min-h-screen">
+      <ScrollProgress />
       <CursorFollower />
       <Navbar />
       <Hero />
