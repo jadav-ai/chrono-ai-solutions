@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
-import { Bot, CalendarCheck, PhoneCall, Radio } from "lucide-react";
+import { Bot, CalendarCheck, Globe, PhoneCall, Radio } from "lucide-react";
 
 const CALENDLY = "https://calendly.com/nisargj2006/30min";
 
@@ -29,6 +29,13 @@ const services = [
     title: "Automatic Outreach Systems",
     body: "Cold outreach on autopilot. AI personalises every message, follows up until replied, and books calls for you.",
     reveal: ["Email · LinkedIn · SMS — all unified"],
+  },
+  {
+    icon: Globe,
+    title: "Award-Winning Website Development",
+    body: "Awwwards-calibre websites that convert. Stunning design, blazing speed, and built to rank on Google.",
+    tag: "New",
+    reveal: ["Lighthouse 90+ scores", "Framer Motion & GSAP animations", "SEO-optimised from day one"],
   },
 ];
 
@@ -104,11 +111,11 @@ export function Services() {
         >
           <h2 className="text-4xl md:text-6xl font-extrabold mb-5">What we <span className="text-gradient-cyan">build for you</span></h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Four AI systems that pay for themselves within the first month.
+            Five systems that pay for themselves within the first month.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {services.map((s, i) => <ServiceCard key={i} s={s} i={i} />)}
         </div>
 
