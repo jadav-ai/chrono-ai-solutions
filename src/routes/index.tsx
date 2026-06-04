@@ -1,29 +1,43 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/Navbar";
+import { CursorFollower } from "@/components/CursorFollower";
+import { Hero } from "@/components/sections/Hero";
+import { Pain } from "@/components/sections/Pain";
+import { Services } from "@/components/sections/Services";
+import { Process } from "@/components/sections/Process";
+import { SocialProof } from "@/components/sections/SocialProof";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { Faq } from "@/components/sections/Faq";
+import { FinalCta } from "@/components/sections/FinalCta";
+import { Footer } from "@/components/sections/Footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "jadav.ai — AI Automation Agency | Deployed in Days" },
+      { name: "description", content: "AI chatbots, voice receptionists, appointment setters & outreach systems for businesses. From strategy to deployment in 7 days." },
+      { property: "og:title", content: "jadav.ai — AI Automation Agency | Deployed in Days" },
+      { property: "og:description", content: "AI chatbots, voice receptionists, appointment setters & outreach systems. Deployed in days, not months." },
+      { property: "og:type", content: "website" },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="bg-background text-foreground min-h-screen">
+      <CursorFollower />
+      <Navbar />
+      <Hero />
+      <Pain />
+      <Services />
+      <Process />
+      <SocialProof />
+      <WhyUs />
+      <Faq />
+      <FinalCta />
+      <Footer />
+    </main>
   );
 }
