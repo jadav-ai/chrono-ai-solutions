@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { CursorFollower } from "@/components/CursorFollower";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { Hero } from "@/components/sections/Hero";
 import { Pain } from "@/components/sections/Pain";
 import { Services } from "@/components/sections/Services";
