@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "jadavai" },
+      { name: "description", content: "Jadav AI Launchpad builds custom AI automation solutions for businesses, deployed in days." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "jadavai" },
+      { property: "og:description", content: "Jadav AI Launchpad builds custom AI automation solutions for businesses, deployed in days." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "jadavai" },
+      { name: "twitter:description", content: "Jadav AI Launchpad builds custom AI automation solutions for businesses, deployed in days." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e672ba95-4929-4979-b96e-422e8f815ba8/id-preview-36360a0d--ff09d7c9-ba16-498e-b411-152758552c1b.lovable.app-1780566169415.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e672ba95-4929-4979-b96e-422e8f815ba8/id-preview-36360a0d--ff09d7c9-ba16-498e-b411-152758552c1b.lovable.app-1780566169415.png" },
     ],
     links: [
       {
