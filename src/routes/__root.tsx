@@ -10,29 +10,40 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import ogImage from "../assets/og-image.jpg";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <div className="relative flex min-h-screen items-center justify-center bg-background px-4 overflow-hidden">
+      <div className="absolute inset-0 bg-aurora pointer-events-none" />
+      <div className="absolute inset-0 bg-grid pointer-events-none" />
+      <div className="absolute inset-0 bg-noise pointer-events-none" />
+      <div className="relative max-w-lg text-center">
+        <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-primary mb-6">
+          ◉ Error · 404 · Lost in the matrix
         </div>
+        <h1 className="font-display text-[8rem] md:text-[12rem] leading-none font-extrabold text-gradient-cyan mb-2">
+          404
+        </h1>
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3">
+          This page <span className="font-serif-italic font-normal text-muted-foreground">slipped through</span> the automation.
+        </h2>
+        <p className="text-muted-foreground mb-8">
+          The URL you tried doesn't exist — or our AI hasn't built it yet.
+        </p>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold glow-cyan hover:scale-105 transition-transform"
+        >
+          ← Take me home
+        </Link>
       </div>
     </div>
   );
 }
+
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
