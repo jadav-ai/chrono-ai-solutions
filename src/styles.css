@@ -144,12 +144,16 @@
     background: linear-gradient(90deg, transparent, rgba(34,211,238,0.5), transparent);
   }
   .marquee-track {
-    animation: marquee 38s linear infinite;
+    animation: marquee 60s linear infinite;
+  }
+  @media (min-width: 768px) {
+    .marquee-track { animation-duration: 38s; }
   }
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
+
   .shimmer {
     background: linear-gradient(110deg, transparent 30%, rgba(34,211,238,0.25) 50%, transparent 70%);
     background-size: 200% 100%;
