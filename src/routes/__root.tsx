@@ -10,29 +10,40 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import ogImage from "../assets/og-image.jpg";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <div className="relative flex min-h-screen items-center justify-center bg-background px-4 overflow-hidden">
+      <div className="absolute inset-0 bg-aurora pointer-events-none" />
+      <div className="absolute inset-0 bg-grid pointer-events-none" />
+      <div className="absolute inset-0 bg-noise pointer-events-none" />
+      <div className="relative max-w-lg text-center">
+        <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-primary mb-6">
+          ◉ Error · 404 · Lost in the matrix
         </div>
+        <h1 className="font-display text-[8rem] md:text-[12rem] leading-none font-extrabold text-gradient-cyan mb-2">
+          404
+        </h1>
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-3">
+          This page <span className="font-serif-italic font-normal text-muted-foreground">slipped through</span> the automation.
+        </h2>
+        <p className="text-muted-foreground mb-8">
+          The URL you tried doesn't exist — or our AI hasn't built it yet.
+        </p>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full font-bold glow-cyan hover:scale-105 transition-transform"
+        >
+          ← Take me home
+        </Link>
       </div>
     </div>
   );
 }
+
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
@@ -76,27 +87,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "jadavai" },
-      { name: "description", content: "Jadav AI Launchpad builds custom AI automation solutions for businesses, deployed in days." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "jadavai" },
-      { property: "og:description", content: "Jadav AI Launchpad builds custom AI automation solutions for businesses, deployed in days." },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#07070a" },
+      { title: "jadav.ai — AI Automation Agency · Deployed in Days" },
+      { name: "description", content: "AI chatbots, voice receptionists, appointment setters, outreach systems & award-winning websites. From strategy to deployment in 7 days." },
+      { name: "keywords", content: "AI agency, AI automation, AI chatbot, voice agent, appointment setter, AI outreach, award-winning website" },
+      { property: "og:site_name", content: "jadav.ai" },
+      { property: "og:title", content: "jadav.ai — AI Automation, Deployed in Days" },
+      { property: "og:description", content: "Chatbots · Voice agents · Outreach · Awwwards-grade websites. Shipped in days, not months." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "jadavai" },
-      { name: "twitter:description", content: "Jadav AI Launchpad builds custom AI automation solutions for businesses, deployed in days." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e672ba95-4929-4979-b96e-422e8f815ba8/id-preview-36360a0d--ff09d7c9-ba16-498e-b411-152758552c1b.lovable.app-1780566169415.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/e672ba95-4929-4979-b96e-422e8f815ba8/id-preview-36360a0d--ff09d7c9-ba16-498e-b411-152758552c1b.lovable.app-1780566169415.png" },
+      { property: "og:image", content: ogImage },
+      { property: "og:image:width", content: "1280" },
+      { property: "og:image:height", content: "672" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "jadav.ai — AI Automation, Deployed in Days" },
+      { name: "twitter:description", content: "Chatbots · Voice agents · Outreach · Awwwards-grade websites. Shipped in days." },
+      { name: "twitter:image", content: ogImage },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+    ],
+    scripts: [
       {
-        rel: "stylesheet",
-        href: appCss,
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "jadav.ai",
+          url: "https://chrono-ai-solutions.lovable.app",
+          description: "AI automation agency building chatbots, voice agents, outreach systems and award-winning websites.",
+        }),
       },
     ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
