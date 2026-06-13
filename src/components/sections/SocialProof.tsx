@@ -27,7 +27,7 @@ export function SocialProof() {
         initial={{ y: 30, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true }}
-        className="text-4xl md:text-6xl font-extrabold text-center mb-14"
+        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-10 md:mb-14"
       >
         Results that <span className="text-gradient-cyan">speak</span>
       </motion.h2>

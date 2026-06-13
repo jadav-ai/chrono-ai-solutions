@@ -15,7 +15,7 @@ export function FinalCta() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-extrabold mb-4 leading-[1.1]"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 leading-[1.1]"
         >
           Your competitors are already automating.
         </motion.h2>
@@ -24,7 +24,7 @@ export function FinalCta() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-3xl md:text-5xl font-extrabold mb-10 text-gradient-cyan"
+          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-10 text-gradient-cyan"
         >
           How much longer can you afford to wait?
         </motion.h3>
@@ -39,9 +39,7 @@ export function FinalCta() {
           Book a free 30-minute strategy call. We'll audit your business, identify your biggest leaks, and show you exactly how AI can fix them. No pitch. No pressure. Just clarity.
         </motion.p>
 
-        <p className="text-amber-400/90 text-sm mb-10">
-          ⚠ We only onboard 3 new clients per month to ensure quality.
-        </p>
+
 
         <motion.a
           href={CALENDLY}

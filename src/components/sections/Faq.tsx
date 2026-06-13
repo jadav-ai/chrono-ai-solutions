@@ -24,7 +24,7 @@ export function Faq() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-extrabold text-center mb-16"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-10 md:mb-16"
         >
           Your questions, <span className="text-gradient-cyan">answered</span>
         </motion.h2>

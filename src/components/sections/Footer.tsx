@@ -25,7 +25,7 @@ export function Footer() {
           </div>
         </div>
         <div className="pt-6 border-t border-border text-center text-xs text-muted-foreground font-mono">
-          © 2025 jadav.ai — AI automation, deployed in days.
+          © 2026 jadav.ai — AI automation, deployed in days.
         </div>
       </div>
     </footer>

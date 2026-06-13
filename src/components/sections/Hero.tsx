@@ -105,10 +105,7 @@ export function Hero() {
         <span className="w-6 h-px bg-primary/60" />
         <span>(01) — Index / Live</span>
       </div>
-      <div className="hidden md:block absolute top-24 right-8 font-mono text-[10px] tracking-[0.3em] text-muted-foreground uppercase text-right">
-        <div>Bengaluru ⇄ Worldwide</div>
-        <div className="text-primary/80 mt-1">◉ Accepting 3 projects · Q3</div>
-      </div>
+
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
         <motion.div
@@ -126,8 +123,8 @@ export function Hero() {
         </motion.div>
 
         <h1
-          className="font-display font-extrabold leading-[0.95] mb-10 text-foreground"
-          style={{ fontSize: "clamp(2.8rem, 8.5vw, 7.5rem)" }}
+          className="font-display font-extrabold leading-[0.95] mb-8 md:mb-10 text-foreground"
+          style={{ fontSize: "clamp(2.5rem, 8vw, 7.5rem)" }}
         >
           <div className="flex flex-wrap justify-center gap-x-[0.25em] gap-y-2">
             {word("We", 0.35)}
@@ -159,7 +156,7 @@ export function Hero() {
           className="max-w-[640px] mx-auto text-base md:text-lg text-muted-foreground mb-12 leading-relaxed"
         >
           AI chatbots. Voice receptionists. Outreach systems. Appointment setters.
-          <br className="hidden sm:block" />
+          <br className="hidden md:block" />
           Built fast. Deployed in days — <span className="text-foreground/80 font-serif-italic">not months.</span>
         </motion.p>
 
@@ -206,9 +203,9 @@ export function Hero() {
 
       {/* marquee strip at bottom */}
       <div className="absolute bottom-0 left-0 right-0 overflow-hidden border-y border-white/5 bg-black/30 backdrop-blur-sm py-4">
-        <div className="marquee-track flex whitespace-nowrap gap-12 text-2xl md:text-3xl font-display font-bold uppercase tracking-tight">
+        <div className="marquee-track flex whitespace-nowrap gap-8 md:gap-12 text-xl md:text-3xl font-display font-bold uppercase tracking-tight">
           {Array.from({ length: 2 }).map((_, k) => (
-            <div key={k} className="flex items-center gap-12 shrink-0">
+            <div key={k} className="flex items-center gap-8 md:gap-12 shrink-0">
               {[
                 "AI Chatbots",
                 "Voice Agents",
@@ -217,9 +214,9 @@ export function Hero() {
                 "Award-Winning Websites",
                 "Custom Automations",
               ].map((t, i) => (
-                <span key={`${k}-${i}`} className="flex items-center gap-12 shrink-0">
+                <span key={`${k}-${i}`} className="flex items-center gap-8 md:gap-12 shrink-0">
                   <span className="text-foreground/80">{t}</span>
-                  <span className="font-serif-italic text-primary text-2xl md:text-3xl">✦</span>
+                  <span className="font-serif-italic text-primary text-xl md:text-3xl">✦</span>
                 </span>
               ))}
             </div>

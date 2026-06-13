@@ -26,7 +26,7 @@ export function Pain() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-6xl font-extrabold text-center mb-20"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-12 md:mb-20"
         >
           Sound familiar?
         </motion.h2>

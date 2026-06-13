@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/web_logo.png.asset.json";
+import logoAsset from "@/assets/logo.png";
 
 export function Logo({ className = "h-9" }: { className?: string }) {
   return (
@@ -13,7 +13,7 @@ export function Logo({ className = "h-9" }: { className?: string }) {
           }}
         />
         <img
-          src={logoAsset.url}
+          src={logoAsset}
           alt="jadav.ai"
           className={`relative z-10 ${className}`}
           style={{ objectFit: "contain", filter: "drop-shadow(0 0 8px rgba(34,211,238,0.25))" }}

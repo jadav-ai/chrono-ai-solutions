@@ -28,7 +28,7 @@ export function WhyUs() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-extrabold text-center mb-16"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-12 md:mb-16"
         >
           Why founders <span className="text-gradient-cyan">choose us</span>
         </motion.h2>

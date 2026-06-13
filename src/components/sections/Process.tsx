@@ -79,7 +79,7 @@ export function Process() {
           <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-primary mb-4">
             — Process · Pinned scroll
           </div>
-          <h2 className="text-4xl md:text-6xl font-extrabold mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4">
             How <span className="font-serif-italic font-normal text-gradient-cyan">we work</span>
           </h2>
           <p className="text-muted-foreground text-lg">Simple. Fast. No fluff.</p>
