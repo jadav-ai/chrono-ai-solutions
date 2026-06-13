@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Search, Lightbulb, Rocket } from "lucide-react";
+import { TextReveal } from "../ui/TextReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,7 +20,7 @@ const steps = [
     icon: Lightbulb,
     title: "Identify & Strategise",
     duration: "Day 2–3",
-    desc: "We pinpoint the highest-ROI improvements and present a clear AI roadmap — no jargon, just results.",
+    desc: "We pinpoint the highest-ROI improvements and present a clear AI roadmap - no jargon, just results.",
   },
   {
     n: "03",
@@ -34,6 +35,13 @@ export function Process() {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
+  
+  const mobileContainer = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: mobileContainer,
+    offset: ["start center", "end center"],
+  });
+  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -77,10 +85,10 @@ export function Process() {
           className="text-center mb-12 md:mb-16 px-6"
         >
           <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-primary mb-4">
-            — Process · Pinned scroll
+            - Process · Pinned scroll
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4">
-            How <span className="font-serif-italic font-normal text-gradient-cyan">we work</span>
+            <TextReveal>How we work</TextReveal>
           </h2>
           <p className="text-muted-foreground text-lg">Simple. Fast. No fluff.</p>
         </motion.div>
@@ -121,7 +129,7 @@ export function Process() {
                 <div className="text-5xl font-display font-extrabold text-gradient-cyan mb-3">
                   Ship.
                 </div>
-                <p className="font-serif-italic text-muted-foreground text-xl">
+                <p className="italic text-muted-foreground text-xl">
                   Most agencies take 3 months.
                   <br />
                   We ship in days.
@@ -140,39 +148,56 @@ export function Process() {
           </div>
         </div>
 
-        {/* mobile stacked */}
-        <div className="md:hidden space-y-6 max-w-md mx-auto">
-          {steps.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <motion.div
-                key={s.n}
-                initial={{ y: 30, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="glass rounded-2xl p-7 relative overflow-hidden"
-              >
-                <div className="absolute -top-2 -right-2 font-display font-extrabold text-7xl text-white/[0.04]">
-                  {s.n}
-                </div>
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-primary" strokeWidth={1.5} />
+        {/* mobile timeline */}
+        <div ref={mobileContainer} className="md:hidden relative max-w-md mx-auto mt-12 pb-10">
+          {/* Background line */}
+          <div className="absolute left-[29px] top-6 bottom-16 w-px bg-white/10 z-0" />
+          
+          {/* Animated line */}
+          <motion.div 
+            className="absolute left-[29px] top-6 w-px bg-primary origin-top z-0"
+            style={{ height: lineHeight }}
+          />
+
+          <div className="space-y-10 relative z-10">
+            {steps.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <div key={s.n} className="flex gap-5 relative">
+                  {/* Icon circle matching timeline */}
+                  <div className="shrink-0 w-[58px] bg-transparent py-1 flex flex-col items-center z-10">
+                    <div className="w-14 h-14 rounded-full bg-background border border-primary/30 flex items-center justify-center shadow-[0_0_15px_rgba(34,211,238,0.15)] text-primary">
+                       <Icon className="w-6 h-6" strokeWidth={1.5} />
+                    </div>
                   </div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-primary mb-2">
-                    {s.duration}
-                  </div>
-                  <h3 className="text-2xl font-bold mb-2">{s.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm">{s.desc}</p>
+                  
+                  {/* Content card */}
+                  <motion.div
+                    initial={{ x: 20, opacity: 0 }}
+                    whileInView={{ x: 0, opacity: 1 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.5 }}
+                    className="glass rounded-2xl p-6 relative overflow-hidden flex-1"
+                  >
+                    <div className="absolute -top-2 -right-2 font-display font-extrabold text-6xl text-white/[0.04] pointer-events-none">
+                      {s.n}
+                    </div>
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-primary mb-2">
+                      {s.duration}
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">{s.title}</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm">{s.desc}</p>
+                  </motion.div>
                 </div>
-              </motion.div>
-            );
-          })}
-          <p className="text-center italic text-muted-foreground pt-4">
-            Most agencies take 3 months.{" "}
-            <span className="text-primary not-italic font-semibold">We ship in days.</span>
-          </p>
+              );
+            })}
+          </div>
+          <div className="pl-[78px] pt-10 relative z-10">
+            <p className="italic text-muted-foreground text-sm">
+              Most agencies take 3 months.{" "}
+              <span className="text-primary not-italic font-semibold block mt-1">We ship in days.</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -1,35 +1,30 @@
-import logoAsset from "@/assets/logo.png";
-
 export function Logo({ className = "h-9" }: { className?: string }) {
   return (
-    <div className="flex items-center gap-3 group">
-      <div className="relative">
-        <div
-          className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{
-            background: "radial-gradient(circle, rgba(34,211,238,0.35) 0%, transparent 70%)",
-            filter: "blur(12px)",
-            transform: "scale(1.4)",
-          }}
-        />
-        <img
-          src={logoAsset}
-          alt="jadav.ai"
-          className={`relative z-10 ${className}`}
-          style={{ objectFit: "contain", filter: "drop-shadow(0 0 8px rgba(34,211,238,0.25))" }}
-        />
-      </div>
-      <span
-        className="font-display font-extrabold tracking-tight text-xl hidden sm:inline-block"
-        style={{
-          background: "linear-gradient(135deg, #22d3ee 0%, #818cf8 100%)",
-          WebkitBackgroundClip: "text",
-          backgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          filter: "drop-shadow(0 0 12px rgba(34,211,238,0.3))",
-        }}
+    <div className="flex items-center gap-2 group">
+      <svg
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={`text-primary ${className}`}
+        style={{ filter: "drop-shadow(0 0 8px rgba(34,211,238,0.25))" }}
       >
-        jadav.ai
+        {/* Antenna */}
+        <path d="M40 22 L50 22 L50 32" />
+        {/* Left Ear */}
+        <path d="M24 50 L14 50 L14 66 L24 66" />
+        {/* Right Ear */}
+        <path d="M76 50 L86 50 L86 66 L76 66" />
+        {/* Head */}
+        <rect x="24" y="32" width="52" height="44" rx="12" />
+        {/* Eyes */}
+        <rect x="36" y="48" width="8" height="14" rx="4" fill="currentColor" stroke="none" />
+        <rect x="56" y="48" width="8" height="14" rx="4" fill="currentColor" stroke="none" />
+      </svg>
+      <span className="font-display font-extrabold tracking-tight text-2xl hidden sm:inline-block text-[#e2e8f0]">
+        jadav<span className="text-primary">.ai</span>
       </span>
     </div>
   );

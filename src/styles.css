@@ -33,9 +33,9 @@
   --color-surface-alt: var(--surface-alt);
   --color-cyan-accent: var(--cyan-accent);
   --color-indigo-glow: var(--indigo-glow);
-  --font-display: "Syne", sans-serif;
-  --font-serif: "Instrument Serif", serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
@@ -129,14 +129,14 @@
   }
   .bg-noise {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
-    opacity: 0.06;
+    opacity: 0.12;
     mix-blend-mode: overlay;
   }
   .bg-aurora {
     background:
-      radial-gradient(60% 60% at 20% 30%, rgba(34,211,238,0.18) 0%, transparent 60%),
-      radial-gradient(50% 50% at 80% 60%, rgba(129,140,248,0.18) 0%, transparent 60%),
-      radial-gradient(40% 40% at 50% 90%, rgba(34,211,238,0.10) 0%, transparent 60%);
+      radial-gradient(60% 60% at 20% 30%, rgba(34,211,238,0.22) 0%, transparent 60%),
+      radial-gradient(50% 50% at 80% 60%, rgba(129,140,248,0.22) 0%, transparent 60%),
+      radial-gradient(40% 40% at 50% 90%, rgba(34,211,238,0.15) 0%, transparent 60%);
   }
   .divider-cyan {
     height: 1px;

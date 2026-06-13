@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { Zap, Target, Handshake, Check, X } from "lucide-react";
+import { TextReveal } from "../ui/TextReveal";
 
 const cols = [
   { icon: Zap, t: "Deployed in days", d: "Not weeks. Not months. Your first AI system is live within 7 days guaranteed." },
-  { icon: Target, t: "ROI-first thinking", d: "Every solution we build is measured by revenue impact — not vanity metrics." },
-  { icon: Handshake, t: "White-glove service", d: "You get direct access to the builder — no account managers, no middlemen." },
+  { icon: Target, t: "ROI-first thinking", d: "Every solution we build is measured by revenue impact - not vanity metrics." },
+  { icon: Handshake, t: "White-glove service", d: "You get direct access to the builder - no account managers, no middlemen." },
 ];
 
 const rows = [
@@ -30,7 +31,7 @@ export function WhyUs() {
           viewport={{ once: true }}
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-center mb-12 md:mb-16"
         >
-          Why founders <span className="text-gradient-cyan">choose us</span>
+          Why founders <span className="text-gradient-cyan"><TextReveal delay={0.2}>choose us</TextReveal></span>
         </motion.h2>
 
         <div className="grid md:grid-cols-3 gap-6 mb-20">

@@ -9,16 +9,17 @@ import { Process } from "@/components/sections/Process";
 import { SocialProof } from "@/components/sections/SocialProof";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Faq } from "@/components/sections/Faq";
+import { RoiCalculator } from "@/components/sections/RoiCalculator";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "jadav.ai — AI Automation Agency | Deployed in Days" },
-      { name: "description", content: "AI chatbots, voice receptionists, appointment setters & outreach systems for businesses. From strategy to deployment in 7 days." },
-      { property: "og:title", content: "jadav.ai — AI Automation Agency | Deployed in Days" },
-      { property: "og:description", content: "AI chatbots, voice receptionists, appointment setters & outreach systems. Deployed in days, not months." },
+      { title: "jadav.ai - Best AI Agency & Automation Developers" },
+      { name: "description", content: "The best AI agency for bespoke AI solutions. We build enterprise-grade chatbots, voice receptionists, and automation systems." },
+      { property: "og:title", content: "jadav.ai - Best AI Agency & Automation Developers" },
+      { property: "og:description", content: "The best AI agency for bespoke AI solutions. We build enterprise-grade chatbots, voice receptionists, and automation systems." },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -38,6 +39,7 @@ function Index() {
       <SocialProof />
       <WhyUs />
       <Faq />
+      <RoiCalculator />
       <FinalCta />
       <Footer />
     </main>
