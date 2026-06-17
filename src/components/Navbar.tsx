@@ -43,7 +43,10 @@ export function Navbar() {
           }`}
         >
           <a href="#home" className="flex items-center">
-            <Logo className={`transition-all duration-500 ${scrolled ? "h-6" : "h-8"}`} />
+            <Logo 
+              className={`transition-all duration-500 ${scrolled ? "h-6" : "h-8"}`}
+              textClassName={scrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"}
+            />
           </a>
           <nav className="hidden md:flex items-center gap-1">
             {links.map((l) => (

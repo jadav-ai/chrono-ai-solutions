@@ -1,4 +1,4 @@
-export function Logo({ className = "h-9" }: { className?: string }) {
+export function Logo({ className = "h-9", textClassName = "text-2xl" }: { className?: string, textClassName?: string }) {
   return (
     <div className="flex items-center gap-2 group">
       <svg
@@ -23,7 +23,7 @@ export function Logo({ className = "h-9" }: { className?: string }) {
         <rect x="36" y="48" width="8" height="14" rx="4" fill="currentColor" stroke="none" />
         <rect x="56" y="48" width="8" height="14" rx="4" fill="currentColor" stroke="none" />
       </svg>
-      <span className="font-display font-extrabold tracking-tight text-2xl hidden sm:inline-block text-[#e2e8f0]">
+      <span className={`font-display font-extrabold tracking-tight text-[#e2e8f0] transition-all duration-500 ${textClassName}`}>
         jadav<span className="text-primary">.ai</span>
       </span>
     </div>
